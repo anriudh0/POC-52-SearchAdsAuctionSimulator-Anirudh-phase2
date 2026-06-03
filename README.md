@@ -1,5 +1,9 @@
 # PoC 52: Search Ads Auction Simulator (Phase 2 - Cinematic Rail)
 
+**Live URL:** [https://aca-poc52-frontend.graysand-cf4c4844.southeastasia.azurecontainerapps.io](https://aca-poc52-frontend.graysand-cf4c4844.southeastasia.azurecontainerapps.io)
+
+**Status:** Phase 2 Complete (Automation Certified 🤖)
+
 **Search Ads Auction Simulator** is an advanced intelligence dashboard for the **Distribution & Demand** rail. It provides a synthetic replay of how buyer intent is priced through real-time auctions, where visibility is a function of bid levels, quality scores, and platform rank logic.
 
 This repository represents the **Phase 2 "Cinematic Rail" Upgrade**, transforming the PoC into a high-impact, full-screen intelligence interface.
@@ -75,6 +79,26 @@ cd frontend
 npm install
 npm run dev
 ```
+
+---
+
+## 🤖 Automated Quality Gate (Phase 2 Finale)
+
+To ensure the cloud-deployed system is fully operational, we use automated Selenium E2E testing.
+
+### 🧪 Running Selenium Tests
+1.  **Environment Setup**:
+    ```bash
+    pip install selenium webdriver-manager
+    ```
+2.  **Execute Validation**:
+    ```bash
+    python test_poc52.py
+    ```
+3.  **Result**: 
+    A `Test_Report_SearchAds_Auction.txt` will be generated with a Pass/Fail status for Visual Load, API Handshake, and Signature verification.
+
+---
 
 ## Cinematic Rail Constraints
 - **Background:** `#05070a`
