@@ -35,7 +35,30 @@ This repository represents the **Phase 2 "Cinematic Rail" Upgrade**, transformin
 - **Batch:** Batch 4 Interns
 - **Stack:** Next.js, FastAPI, Tailwind CSS, Apache ECharts.
 
-## Getting Started
+<br/>
+<br/>
+
+## 🐳 Docker Setup (Phase 2)
+
+To run the application in a truly portable, cloud-mirrored environment:
+
+1.  **Build and Start**:
+    ```bash
+    docker compose up --build
+    ```
+2.  **Access the Application**:
+    - **Frontend**: [http://localhost:3000](http://localhost:3000)
+    - **Backend API**: [http://localhost:8000/](http://localhost:8000/)
+
+3.  **Validation**:
+    Ensure the frontend successfully fetches simulation data from the backend container.
+
+4.  **Stop**:
+    ```bash
+    docker compose down
+    ```
+
+## 🛠️ Local Development (Phase 1)
 
 ### Backend
 ```bash
