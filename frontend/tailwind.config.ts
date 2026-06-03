@@ -6,10 +6,10 @@ const config: Config = {
     extend: {
       colors: {
         rails: {
-          bg: "#030712",
-          surface: "#0B1117",
-          border: "#1F2937",
-          cyan: "#38BDF8",
+          bg: "#05070a",
+          surface: "#0a0f16",
+          border: "#1e293b",
+          cyan: "#22d3ee",
           indigo: "#818CF8"
         }
       },

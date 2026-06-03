@@ -39,7 +39,7 @@ const columns = [
   })
 ];
 
-export function AuctionTable({ rows }: { rows: AuctionRow[] }) {
+export function AuctionTable({ rows, onRowClick }: { rows: AuctionRow[]; onRowClick?: () => void }) {
   // TanStack Table intentionally returns table helpers that React Compiler cannot memoize.
   // eslint-disable-next-line react-hooks/incompatible-library
   const table = useReactTable({
@@ -66,7 +66,11 @@ export function AuctionTable({ rows }: { rows: AuctionRow[] }) {
         </thead>
         <tbody>
           {table.getRowModel().rows.map((row) => (
-            <tr key={row.id} className="odd:bg-white/[0.015] hover:bg-cyan-400/5">
+            <tr 
+              key={row.id} 
+              className="odd:bg-white/[0.015] hover:bg-cyan-400/5 cursor-pointer transition-colors"
+              onClick={() => onRowClick?.()}
+            >
               {row.getVisibleCells().map((cell) => (
                 <td key={cell.id} className="border-b border-rails-border px-3 py-3 text-slate-200">
                   {flexRender(cell.column.columnDef.cell, cell.getContext())}

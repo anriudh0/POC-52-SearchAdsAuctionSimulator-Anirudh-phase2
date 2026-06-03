@@ -6,9 +6,10 @@ import type { AuctionResponse } from "@/lib/types";
 
 type Props = {
   data: AuctionResponse;
+  onClick?: () => void;
 };
 
-export function AuctionChart({ data }: Props) {
+export function AuctionChart({ data, onClick }: Props) {
   const chartRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
@@ -17,11 +18,11 @@ export function AuctionChart({ data }: Props) {
     const chart = echarts.init(chartRef.current, "dark");
     chart.setOption({
       backgroundColor: "transparent",
-      color: ["#38BDF8", "#818CF8"],
+      color: ["#22d3ee", "#818CF8"],
       tooltip: {
         trigger: "axis",
-        backgroundColor: "#0B1117",
-        borderColor: "#1F2937",
+        backgroundColor: "#0a0f16",
+        borderColor: "#1e293b",
         textStyle: { color: "#E5E7EB" }
       },
       legend: {
@@ -38,14 +39,14 @@ export function AuctionChart({ data }: Props) {
         type: "category",
         data: data.rows.map((row) => `#${row.position} ${row.advertiser}`),
         axisLabel: { color: "#94A3B8", interval: 0, rotate: 18 },
-        axisLine: { lineStyle: { color: "#1F2937" } }
+        axisLine: { lineStyle: { color: "#1e293b" } }
       },
       yAxis: [
         {
           type: "value",
           name: "CPC",
           axisLabel: { color: "#94A3B8", formatter: "${value}" },
-          splitLine: { lineStyle: { color: "#1F2937" } }
+          splitLine: { lineStyle: { color: "#1e293b" } }
         },
         {
           type: "value",
@@ -76,13 +77,17 @@ export function AuctionChart({ data }: Props) {
       ]
     });
 
+    chart.on("click", () => {
+      onClick?.();
+    });
+
     const onResize = () => chart.resize();
     window.addEventListener("resize", onResize);
     return () => {
       window.removeEventListener("resize", onResize);
       chart.dispose();
     };
-  }, [data]);
+  }, [data, onClick]);
 
   return <div ref={chartRef} className="h-[320px] w-full" aria-label="CPC and margin chart" />;
 }

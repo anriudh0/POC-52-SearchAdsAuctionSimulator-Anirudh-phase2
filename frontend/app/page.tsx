@@ -4,8 +4,11 @@ import { useEffect, useMemo, useState } from "react";
 import { AuctionChart } from "@/components/AuctionChart";
 import { AuctionTable } from "@/components/AuctionTable";
 import { MetricCard } from "@/components/MetricCard";
+import { Header } from "@/components/Header";
+import { IntelligencePanel } from "@/components/IntelligencePanel";
 import { fetchAuction, type SimulationParams } from "@/lib/api";
 import type { AuctionResponse } from "@/lib/types";
+import { Settings2 } from "lucide-react";
 
 const initialParams: SimulationParams = {
   bidMultiplier: 1,
@@ -24,6 +27,7 @@ export default function Home() {
   const [sector, setSector] = useState("All");
   const [data, setData] = useState<AuctionResponse | null>(null);
   const [loading, setLoading] = useState(true);
+  const [isPanelOpen, setIsPanelOpen] = useState(false);
 
   useEffect(() => {
     let active = true;
@@ -69,30 +73,51 @@ export default function Home() {
   if (!data || !visibleData) {
     return (
       <main className="flex min-h-screen items-center justify-center bg-rails-bg text-slate-300">
-        Loading auction intelligence...
+        <div className="flex flex-col items-center gap-4">
+          <div className="h-12 w-12 animate-spin rounded-full border-4 border-rails-cyan border-t-transparent" />
+          <p className="text-sm font-medium uppercase tracking-widest text-rails-cyan">Loading Intelligence...</p>
+        </div>
       </main>
     );
   }
 
   return (
-    <main className="min-h-screen bg-rails-bg text-slate-100">
-      <div className="flex min-h-screen flex-col lg:flex-row">
-        <section className="w-full border-r border-rails-border p-5 lg:w-[70%]">
-          <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
-            <div>
-              <p className="text-xs uppercase tracking-[0.18em] text-rails-cyan">Real Rails PoC 52</p>
-              <h1 className="mt-2 text-3xl font-semibold text-white">Search Ads Auction Simulator</h1>
-              <p className="mt-2 max-w-3xl text-sm leading-6 text-slate-400">
+    <div className="flex min-h-screen flex-col bg-rails-bg text-slate-100">
+      <Header />
+
+      <main className="relative flex-1 overflow-x-hidden p-6 lg:p-10">
+        <div className="mx-auto max-w-[1600px] space-y-8">
+          {/* Dashboard Header */}
+          <div className="flex flex-wrap items-end justify-between gap-6">
+            <div className="max-w-2xl">
+              <div className="flex items-center gap-3">
+                <span className="rounded-full bg-rails-cyan/10 px-3 py-1 text-[10px] font-bold uppercase tracking-widest text-rails-cyan border border-rails-cyan/20">
+                  Live Simulation
+                </span>
+                <span className="text-[10px] uppercase tracking-widest text-slate-500">
+                  Source: {data.metrics.source === "simulation" ? "FastAPI Core" : "Mock Engine"}
+                </span>
+              </div>
+              <h2 className="mt-4 text-4xl font-black tracking-tight text-white lg:text-5xl">
+                Auction Stage
+              </h2>
+              <p className="mt-4 text-lg text-slate-400 leading-relaxed">
                 A synthetic replay of how bids, quality scores, and platform rank logic price the rail
                 between buyer intent and advertiser visibility.
               </p>
             </div>
-            <span className="rounded-full border border-rails-border bg-rails-surface px-3 py-2 text-xs text-slate-300">
-              {data.metrics.source === "simulation" ? "FastAPI simulation" : "Mock fallback"}
-            </span>
+
+            <button
+              onClick={() => setIsPanelOpen(true)}
+              className="flex items-center gap-2 rounded-lg bg-white px-6 py-3 text-sm font-bold text-black transition hover:bg-rails-cyan"
+            >
+              <Settings2 size={18} />
+              Open Intelligence Panel
+            </button>
           </div>
 
-          <div className="grid gap-3 md:grid-cols-4">
+          {/* Key Metrics */}
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             <MetricCard
               label="Top rail access"
               value={data.metrics.top_advertiser}
@@ -115,168 +140,84 @@ export default function Home() {
             />
           </div>
 
-          <div className="mt-5 grid gap-5 xl:grid-cols-[1.05fr_0.95fr]">
-            <div className="terminal-card rounded-lg p-4">
-              <div className="mb-4 flex items-center justify-between gap-3">
+          {/* Visualizations */}
+          <div className="grid gap-6 xl:grid-cols-[1fr_400px]">
+            <div className="rounded-2xl border border-rails-border bg-rails-surface/30 p-8 backdrop-blur-sm">
+              <div className="mb-8 flex items-center justify-between">
                 <div>
-                  <h2 className="text-lg font-semibold text-white">CPC Outcomes and Margin Impact</h2>
-                  <p className="text-sm text-slate-400">Bars show CPC. Line shows advertiser margin.</p>
+                  <h3 className="text-xl font-bold text-white uppercase tracking-tight">CPC Outcomes and Margin Impact</h3>
+                  <p className="text-sm text-slate-400 mt-1">Real-time auction clearance pricing</p>
                 </div>
-                {loading && <span className="text-xs text-rails-cyan">Loading...</span>}
+                {loading && (
+                  <div className="flex items-center gap-2 text-rails-cyan">
+                    <div className="h-2 w-2 animate-ping rounded-full bg-current" />
+                    <span className="text-[10px] font-bold uppercase tracking-widest">Processing...</span>
+                  </div>
+                )}
               </div>
-              <AuctionChart data={visibleData} />
+              <div 
+                className="transition-transform hover:scale-[1.005]" 
+              >
+                <AuctionChart data={visibleData} onClick={() => setIsPanelOpen(true)} />
+              </div>
             </div>
 
-            <div className="terminal-card rounded-lg p-4">
-              <h2 className="text-lg font-semibold text-white">Rank Logic</h2>
-              <div className="mt-4 space-y-3">
-                {filteredRows.map((row) => (
-                  <div key={row.advertiser} className="rounded-lg border border-rails-border bg-black/20 p-3">
+            <div className="rounded-2xl border border-rails-border bg-rails-surface/30 p-6 backdrop-blur-sm">
+              <h3 className="text-sm font-bold uppercase tracking-widest text-rails-cyan mb-6">Rank Logic Insights</h3>
+              <div className="space-y-4">
+                {filteredRows.slice(0, 5).map((row) => (
+                  <div 
+                    key={row.advertiser} 
+                    className="group cursor-pointer rounded-xl border border-rails-border bg-black/40 p-4 transition hover:border-rails-cyan/50 hover:bg-rails-cyan/5"
+                    onClick={() => setIsPanelOpen(true)}
+                  >
                     <div className="flex items-center justify-between gap-3">
-                      <p className="font-medium text-white">#{row.position} {row.advertiser}</p>
-                      <p className="text-sm text-rails-cyan">{row.ad_rank.toFixed(2)} rank</p>
+                      <p className="font-bold text-white group-hover:text-rails-cyan transition-colors">#{row.position} {row.advertiser}</p>
+                      <p className="text-[10px] font-bold text-rails-cyan bg-rails-cyan/10 px-2 py-0.5 rounded uppercase tracking-tighter">
+                        {row.ad_rank.toFixed(2)} Rank
+                      </p>
                     </div>
-                    <p className="mt-2 text-sm leading-5 text-slate-400">{row.insight}</p>
+                    <p className="mt-2 text-xs leading-relaxed text-slate-500 line-clamp-2">{row.insight}</p>
                   </div>
                 ))}
               </div>
             </div>
           </div>
 
-          <div className="terminal-card mt-5 rounded-lg p-4">
-            <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
+          {/* Data Table */}
+          <div className="rounded-2xl border border-rails-border bg-rails-surface/30 p-8 backdrop-blur-sm">
+            <div className="mb-8 flex flex-wrap items-center justify-between gap-4">
               <div>
-                <h2 className="text-lg font-semibold text-white">Auction Table</h2>
-                <p className="text-sm text-slate-400">Synthetic keyword bidders ranked by ad rank.</p>
+                <h3 className="text-xl font-bold text-white uppercase tracking-tight">Full Auction Table</h3>
+                <p className="text-sm text-slate-400 mt-1">Complete participant breakdown</p>
               </div>
-              <select
-                value={sector}
-                onChange={(event) => setSector(event.target.value)}
-                className="rounded-md border border-rails-border bg-rails-surface px-3 py-2 text-sm text-white shadow-glow outline-none"
-              >
-                {sectors.map((item) => (
-                  <option key={item}>{item}</option>
-                ))}
-              </select>
+              <div className="flex items-center gap-4">
+                <select
+                  value={sector}
+                  onChange={(event) => setSector(event.target.value)}
+                  className="rounded-lg border border-rails-border bg-rails-surface px-4 py-2 text-sm font-medium text-white shadow-glow outline-none focus:border-rails-cyan"
+                >
+                  {sectors.map((item) => (
+                    <option key={item} value={item}>{item} Sector</option>
+                  ))}
+                </select>
+              </div>
             </div>
-            <AuctionTable rows={filteredRows} />
+            <div>
+              <AuctionTable rows={filteredRows} onRowClick={() => setIsPanelOpen(true)} />
+            </div>
           </div>
-        </section>
+        </div>
 
-        <aside className="w-full bg-rails-surface/55 p-5 lg:w-[30%]">
-          <div className="sticky top-5 space-y-5">
-            <section className="terminal-card rounded-lg p-5 shadow-glow">
-              <p className="text-xs uppercase tracking-[0.18em] text-rails-indigo">{data.sidebar.rail_category}</p>
-              <h2 className="mt-3 text-2xl font-semibold text-white">{data.sidebar.title}</h2>
-              <div className="mt-5 rounded-lg border border-rails-border bg-cyan-400/5 p-4">
-                <p className="text-xs uppercase tracking-[0.14em] text-slate-400">
-                  {data.sidebar.high_level_metric_label}
-                </p>
-                <p className="mt-2 text-3xl font-semibold text-rails-cyan">
-                  {data.sidebar.high_level_metric_value}
-                </p>
-              </div>
-            </section>
-
-            <section className="terminal-card rounded-lg p-5">
-              <h3 className="text-sm font-semibold uppercase tracking-[0.14em] text-rails-cyan">
-                Why This Matters
-              </h3>
-              <p className="mt-3 text-sm leading-6 text-slate-300">{data.sidebar.why_this_matters}</p>
-            </section>
-
-            <section className="terminal-card rounded-lg p-5">
-              <h3 className="text-sm font-semibold uppercase tracking-[0.14em] text-rails-indigo">
-                Who Controls the Rail
-              </h3>
-              <p className="mt-3 text-sm leading-6 text-slate-300">{data.sidebar.who_controls}</p>
-            </section>
-
-            <section className="terminal-card rounded-lg p-5">
-              <h3 className="text-sm font-semibold uppercase tracking-[0.14em] text-slate-300">
-                Filters and Levers
-              </h3>
-              <Slider
-                label="Bid multiplier"
-                value={params.bidMultiplier}
-                min={0.2}
-                max={2.5}
-                step={0.1}
-                suffix="x"
-                onChange={(bidMultiplier) => setParams((current) => ({ ...current, bidMultiplier }))}
-              />
-              <Slider
-                label="Quality weight"
-                value={params.qualityWeight}
-                min={0.5}
-                max={1.8}
-                step={0.1}
-                suffix="x"
-                onChange={(qualityWeight) => setParams((current) => ({ ...current, qualityWeight }))}
-              />
-              <Slider
-                label="Budget pressure"
-                value={params.budgetPressure}
-                min={0.5}
-                max={2}
-                step={0.1}
-                suffix="x"
-                onChange={(budgetPressure) => setParams((current) => ({ ...current, budgetPressure }))}
-              />
-              <p className="mt-4 rounded-md border border-rails-border bg-black/20 p-3 text-xs leading-5 text-slate-400">
-                Tooltip: CPC means cost per click. Quality score acts like a platform-controlled multiplier
-                that can lower price for one advertiser and raise pressure on another.
-              </p>
-            </section>
-
-            <button
-              onClick={downloadSample}
-              className="w-full rounded-lg border border-rails-cyan bg-cyan-400/10 px-4 py-3 text-sm font-semibold text-rails-cyan shadow-glow transition hover:bg-cyan-400/15"
-            >
-              Download Sample Data
-            </button>
-          </div>
-        </aside>
-      </div>
-    </main>
-  );
-}
-
-function Slider({
-  label,
-  value,
-  min,
-  max,
-  step,
-  suffix,
-  onChange
-}: {
-  label: string;
-  value: number;
-  min: number;
-  max: number;
-  step: number;
-  suffix: string;
-  onChange: (value: number) => void;
-}) {
-  return (
-    <label className="mt-4 block">
-      <div className="mb-2 flex items-center justify-between text-sm">
-        <span className="text-slate-300">{label}</span>
-        <span className="text-rails-cyan">
-          {value.toFixed(1)}
-          {suffix}
-        </span>
-      </div>
-      <input
-        type="range"
-        min={min}
-        max={max}
-        step={step}
-        value={value}
-        onChange={(event) => onChange(Number(event.target.value))}
-        className="h-2 w-full accent-rails-cyan"
-      />
-    </label>
+        <IntelligencePanel
+          isOpen={isPanelOpen}
+          onClose={() => setIsPanelOpen(false)}
+          data={data}
+          params={params}
+          onParamsChange={setParams}
+          onDownload={downloadSample}
+        />
+      </main>
+    </div>
   );
 }

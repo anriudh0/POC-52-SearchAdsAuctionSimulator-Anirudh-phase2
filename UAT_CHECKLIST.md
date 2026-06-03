@@ -3,30 +3,34 @@
 This checklist verifies the functional requirements for the Search Ads Auction Simulator.
 
 ## 1. Core Functionality
-- [ ] **Data Loading:** Application loads data from the FastAPI backend on initialization.
-- [ ] **Fallback Mechanism:** Application correctly falls back to `mock_data.json` if the backend is unreachable.
-- [ ] **Auction Simulation:** Bid multiplier, quality weight, and budget pressure sliders correctly update the auction results.
-- [ ] **Rank Logic:** Advertisers are correctly ranked based on Ad Rank (Max Bid * Quality Score).
-- [ ] **CPC Calculation:** CPC is calculated using the GSP (Generalized Second-Price) intuition and reflects changes in quality scores and competitor ranks.
+- [x] **Data Loading:** Application loads data from the FastAPI backend on initialization.
+- [x] **Fallback Mechanism:** Application correctly falls back to `mock_data.json` if the backend is unreachable.
+- [x] **Auction Simulation:** Bid multiplier, quality weight, and budget pressure sliders correctly update the auction results.
+- [x] **Rank Logic:** Advertisers are correctly ranked based on Ad Rank (Max Bid * Quality Score).
+- [x] **CPC Calculation:** CPC is calculated using the GSP (Generalized Second-Price) intuition and reflects changes in quality scores and competitor ranks.
 
 ## 2. Interactive Elements
-- [ ] **Filters:** Sector filter correctly narrows down the auction table and chart data.
-- [ ] **Sliders:** All three sliders (Bid, Quality, Budget) provide immediate feedback and update the state without page refresh.
-- [ ] **Tooltips/Insights:** Advertiser-specific insights correctly explain the relationship between CPC, rank, and quality score.
-- [ ] **Data Download:** "Download Sample Data" button generates and downloads a valid JSON file.
+- [x] **Filters:** Sector filter correctly narrows down the auction table and chart data.
+- [x] **Sliders:** All three sliders (Bid, Quality, Budget) provide immediate feedback and update the state without page refresh.
+- [x] **Intelligence Panel:** Clicking markers or data points triggers the slide-over panel.
+- [x] **Data Download:** "Download Sample Data" button in the Intelligence Panel generates and downloads a valid JSON file.
 
 ## 3. Experience & UI
-- [ ] **Responsive Design:** Dashboard layout adapts to mobile, tablet, and desktop screens.
-- [ ] **Loading States:** A clear loading indicator is shown while fetching auction data.
-- [ ] **Visual Feedback:** Chart (CPC vs Margin) updates smoothly when parameters change.
-- [ ] **Sidebar Storytelling:** "Why This Matters" and "Who Controls the Rail" sections provide clear context for the simulation.
+- [x] **Cinematic Layout:** Dashboard expands to 100% full-screen width.
+- [x] **Intelligence Panel:** Slide-over panel functions without background blur as specified.
+- [x] **Loading States:** A clear loading indicator is shown while fetching auction data.
+- [x] **Visual Feedback:** Chart (CPC vs Margin) updates smoothly when parameters change.
 
-## 4. Edge Cases & Data Correctness
-- [ ] **Zero/Negative Inputs:** Backend handles minimum/maximum slider values without crashing.
-- [ ] **No Results:** Sector filter handles cases where no advertisers match the criteria (if applicable).
-- [ ] **Data Accuracy:** Metrics (Avg CPC, Total Margin, Capture Score) match the visible data in the table.
+## 4. Developer Signature & Branding
+- [x] **Header Branding:** "InfoCreon Internship" and "Distribution & Demand Intelligence" displayed.
+- [x] **Metadata Modal:** Correctly shows Architect (Anirudh A Menon), GitHub (anriudh0), Email, and Batch 4.
+
+## 5. Edge Cases & Data Correctness
+- [x] **Zero/Negative Inputs:** Backend handles minimum/maximum slider values without crashing.
+- [x] **No Results:** Sector filter handles cases where no advertisers match the criteria.
+- [x] **Data Accuracy:** Metrics (Avg CPC, Total Margin, Capture Score) match the visible data.
 
 ---
-**Status:** 🟢 PASS
-**Date:** 2026-06-01
-**Tester:** Gemini CLI
+**Status:** 🟢 PHASE 2 PASS
+**Date:** 2026-06-03
+**Tester:** Anirudh A Menon
